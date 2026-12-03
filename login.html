@@ -11,9 +11,14 @@
     .login-card h2 { margin-top: 0; margin-bottom: 8px; }
     .login-card p { color: #94a3b8; font-size: 14px; margin-bottom: 20px; }
     .login-card input { width: 100%; padding: 12px; margin-bottom: 14px; border-radius: 6px; border: 1px solid #2d3e56; background: #0b111a; color: #fff; box-sizing: border-box; }
+    .forgot-wrap { text-align: right; margin-top: -8px; margin-bottom: 16px; }
+    .forgot-wrap a { color: #60a5fa; font-size: 13px; text-decoration: none; cursor: pointer; }
+    .forgot-wrap a:hover { text-decoration: underline; }
     .login-card button { width: 100%; padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-bottom: 10px; font-size: 15px; }
     #loginBtn { background: #2563eb; color: #fff; }
     #signupBtn { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    #googleBtn { background: #fff; color: #111; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .divider { text-align: center; color: #64748b; font-size: 12px; margin: 14px 0; text-transform: uppercase; }
     #status { font-size: 14px; margin-top: 10px; text-align: center; }
     .back-link { display: block; text-align: center; margin-top: 16px; color: #60a5fa; text-decoration: none; font-size: 14px; }
   </style>
@@ -25,15 +30,31 @@
     <p>Sign in to your Nihon Auto Hub account</p>
     <input type="email" id="email" placeholder="Email address" required>
     <input type="password" id="password" placeholder="Password (min 6 characters)" required>
+    
+    <div class="forgot-wrap">
+      <a id="forgotLink">Forgot Password?</a>
+    </div>
+
     <button id="loginBtn">Login</button>
     <button id="signupBtn">Create Account</button>
+    
+    <div class="divider">or</div>
+    <button id="googleBtn">Continue with Google</button>
+    
     <p id="status"></p>
     <a href="index.html" class="back-link">← Back to Home</a>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://gstatic.com";
-    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://gstatic.com";
+    import { 
+      getAuth, 
+      signInWithEmailAndPassword, 
+      createUserWithEmailAndPassword, 
+      GoogleAuthProvider, 
+      signInWithPopup,
+      sendPasswordResetEmail
+    } from "https://gstatic.com";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCu2CDQifH6l_D4jOZ3ya_1wAQ1uJCfBcZg",
@@ -47,36 +68,55 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
     const status = document.getElementById("status");
+
+    function handleSuccess(msg) {
+      status.style.color = "#4ade80";
+      status.textContent = msg;
+      setTimeout(() => window.location.href = "index.html", 1500);
+    }
+
+    function handleError(error) {
+      status.style.color = "#f87171";
+      status.textContent = error.message;
+    }
 
     document.getElementById("signupBtn").addEventListener("click", () => {
       const email = document.getElementById("email").value;
       const password = document.getElementById("password").value;
       createUserWithEmailAndPassword(auth, email, password)
-        .then(() => {
-          status.style.color = "#4ade80";
-          status.textContent = "Account created! Redirecting...";
-          setTimeout(() => window.location.href = "index.html", 1500);
-        })
-        .catch((error) => {
-          status.style.color = "#f87171";
-          status.textContent = error.message;
-        });
+        .then(() => handleSuccess("Account created! Redirecting..."))
+        .catch(handleError);
     });
 
     document.getElementById("loginBtn").addEventListener("click", () => {
       const email = document.getElementById("email").value;
       const password = document.getElementById("password").value;
       signInWithEmailAndPassword(auth, email, password)
+        .then(() => handleSuccess("Login successful! Redirecting..."))
+        .catch(handleError);
+    });
+
+    document.getElementById("googleBtn").addEventListener("click", () => {
+      signInWithPopup(auth, provider)
+        .then(() => handleSuccess("Google sign-in successful! Redirecting..."))
+        .catch(handleError);
+    });
+
+    document.getElementById("forgotLink").addEventListener("click", () => {
+      const email = document.getElementById("email").value;
+      if (!email) {
+        status.style.color = "#fbbf24";
+        status.textContent = "Enter your email address above first, then click Forgot Password.";
+        return;
+      }
+      sendPasswordResetEmail(auth, email)
         .then(() => {
           status.style.color = "#4ade80";
-          status.textContent = "Login successful! Redirecting...";
-          setTimeout(() => window.location.href = "index.html", 1500);
+          status.textContent = "Password reset link sent! Check your email inbox.";
         })
-        .catch((error) => {
-          status.style.color = "#f87171";
-          status.textContent = error.message;
-        });
+        .catch(handleError);
     });
   </script>
 
