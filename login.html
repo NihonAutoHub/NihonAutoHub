@@ -1,0 +1,19 @@
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCu2CDQfH6t_D4j0Z3ya_1wAQ1uJCfBcZg",
+  authDomain: "nihonautohub-7affa.firebaseapp.com",
+  projectId: "nihonautohub-7affa",
+  storageBucket: "nihonautohub-7affa.firebasestorage.app",
+  messagingSenderId: "1079516543191",
+  appId: "1:1079516543191:web:f2d10ea6b843a5d7629892",
+  measurementId: "G-LK5430Y56V"
+};
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
