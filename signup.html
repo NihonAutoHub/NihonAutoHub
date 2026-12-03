@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Create Account | Nihon Auto Hub</title>
-  <link rel="stylesheet" href="style.css">
   <style>
     body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #0b111a; color: #fff; margin: 0; font-family: sans-serif; }
     .auth-card { background: #131c2a; padding: 32px; border-radius: 12px; width: 100%; max-width: 360px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); border: 1px solid #1f2d42; }
@@ -31,10 +30,10 @@
     <input type="password" id="password" placeholder="Password (min 6 characters)" required>
     <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
 
-    <button id="signupBtn">Create Account</button>
+    <button type="button" id="signupBtn">Create Account</button>
 
     <div class="divider">or</div>
-    <button id="googleBtn">Sign up with Google</button>
+    <button type="button" id="googleBtn">Sign up with Google</button>
 
     <p id="status"></p>
 
@@ -96,6 +95,9 @@
         status.textContent = "Passwords do not match.";
         return;
       }
+
+      status.style.color = "#94a3b8";
+      status.textContent = "Creating account...";
 
       createUserWithEmailAndPassword(auth, email, password)
         .then((userCredential) => {
