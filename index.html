@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nihon Auto Hub | Japanese Vehicle Parts</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    #signupLink {
+      background: #2563eb;
+      color: #ffffff !important;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+    #signupLink:hover {
+      background: #1d4ed8;
+    }
+  </style>
 </head>
 <body>
   <div class="top">Japanese imported vehicle parts · Sri Lanka</div>
@@ -139,7 +152,7 @@
 
     const firebaseConfig = {
       apiKey: "AIzaSyCu2CDQifH6l_D4jOZ3ya_1wAQ1uJCfBcZg",
-      authDomain: "nihonautohub-7affa.firebaseapp.com",
+      authDomain: "://firebaseapp.com",
       projectId: "nihonautohub-7affa",
       storageBucket: "nihonautohub-7affa.firebasestorage.app",
       messagingSenderId: "1079516543191",
@@ -158,7 +171,7 @@
         const displayName = user.displayName || user.email.split("@")[0];
         userGreeting.textContent = `Hi, ${displayName}`;
         userGreeting.hidden = false;
-        signupLink.hidden = true;
+        signupLink.style.display = "none";
 
         authLink.textContent = "Logout";
         authLink.href = "#";
@@ -168,7 +181,7 @@
         };
       } else {
         userGreeting.hidden = true;
-        signupLink.hidden = false;
+        signupLink.style.display = "inline-block";
 
         authLink.textContent = "Login";
         authLink.href = "login.html";
