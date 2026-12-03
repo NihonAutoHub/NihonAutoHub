@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Create Account | Nihon Auto Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #0b111a; color: #fff; margin: 0; font-family: sans-serif; }
+    .auth-card { background: #131c2a; padding: 32px; border-radius: 12px; width: 100%; max-width: 360px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); border: 1px solid #1f2d42; }
+    .auth-card h2 { margin-top: 0; margin-bottom: 8px; }
+    .auth-card p { color: #94a3b8; font-size: 14px; margin-bottom: 20px; }
+    .auth-card input { width: 100%; padding: 12px; margin-bottom: 14px; border-radius: 6px; border: 1px solid #2d3e56; background: #0b111a; color: #fff; box-sizing: border-box; }
+    .auth-card button { width: 100%; padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-bottom: 10px; font-size: 15px; }
+    #signupBtn { background: #2563eb; color: #fff; }
+    #googleBtn { background: #fff; color: #111; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .divider { text-align: center; color: #64748b; font-size: 12px; margin: 14px 0; text-transform: uppercase; }
+    #status { font-size: 14px; margin-top: 10px; text-align: center; }
+    .switch-link { text-align: center; margin-top: 16px; font-size: 14px; color: #94a3b8; }
+    .switch-link a, .back-link { color: #60a5fa; text-decoration: none; }
+    .back-link { display: block; text-align: center; margin-top: 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <div class="auth-card">
+    <h2>Create Account</h2>
+    <p>Join Nihon Auto Hub to request and track parts</p>
+    <input type="text" id="fullName" placeholder="Full Name" required>
+    <input type="email" id="email" placeholder="Email address" required>
+    <input type="password" id="password" placeholder="Password (min 6 characters)" required>
+    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+    <button id="signupBtn">Create Account</button>
+
+    <div class="divider">or</div>
+    <button id="googleBtn">Sign up with Google</button>
+
+    <p id="status"></p>
+
+    <div class="switch-link">
+      Already have an account? <a href="login.html">Login here</a>
+    </div>
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { 
+      getAuth, 
+      createUserWithEmailAndPassword, 
+      updateProfile,
+      GoogleAuthProvider, 
+      signInWithPopup 
+    } from "https://gstatic.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCu2CDQifH6l_D4jOZ3ya_1wAQ1uJCfBcZg",
+      authDomain: "nihonautohub-7affa.firebaseapp.com",
+      projectId: "nihonautohub-7affa",
+      storageBucket: "nihonautohub-7affa.firebasestorage.app",
+      messagingSenderId: "1079516543191",
+      appId: "1:1079516543191:web:f2d10ea6b843a5d7629892",
+      measurementId: "G-LK5430Y56V"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    const status = document.getElementById("status");
+
+    function handleSuccess(msg) {
+      status.style.color = "#4ade80";
+      status.textContent = msg;
+      setTimeout(() => window.location.href = "index.html", 1500);
+    }
+
+    function handleError(error) {
+      status.style.color = "#f87171";
+      status.textContent = error.message;
+    }
+
+    document.getElementById("signupBtn").addEventListener("click", () => {
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (!name) {
+        status.style.color = "#fbbf24";
+        status.textContent = "Please enter your full name.";
+        return;
+      }
+      if (password !== confirmPassword) {
+        status.style.color = "#fbbf24";
+        status.textContent = "Passwords do not match.";
+        return;
+      }
+
+      createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          return updateProfile(userCredential.user, { displayName: name });
+        })
+        .then(() => handleSuccess("Account created! Redirecting..."))
+        .catch(handleError);
+    });
+
+    document.getElementById("googleBtn").addEventListener("click", () => {
+      signInWithPopup(auth, provider)
+        .then(() => handleSuccess("Signed up with Google! Redirecting..."))
+        .catch(handleError);
+    });
+  </script>
+
+</body>
+</html>
