@@ -1,19 +1,84 @@
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login | Nihon Auto Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #0b111a; color: #fff; margin: 0; font-family: sans-serif; }
+    .login-card { background: #131c2a; padding: 32px; border-radius: 12px; width: 100%; max-width: 360px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); border: 1px solid #1f2d42; }
+    .login-card h2 { margin-top: 0; margin-bottom: 8px; }
+    .login-card p { color: #94a3b8; font-size: 14px; margin-bottom: 20px; }
+    .login-card input { width: 100%; padding: 12px; margin-bottom: 14px; border-radius: 6px; border: 1px solid #2d3e56; background: #0b111a; color: #fff; box-sizing: border-box; }
+    .login-card button { width: 100%; padding: 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-bottom: 10px; font-size: 15px; }
+    #loginBtn { background: #2563eb; color: #fff; }
+    #signupBtn { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    #status { font-size: 14px; margin-top: 10px; text-align: center; }
+    .back-link { display: block; text-align: center; margin-top: 16px; color: #60a5fa; text-decoration: none; font-size: 14px; }
+  </style>
+</head>
+<body>
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyCu2CDQfH6t_D4j0Z3ya_1wAQ1uJCfBcZg",
-  authDomain: "nihonautohub-7affa.firebaseapp.com",
-  projectId: "nihonautohub-7affa",
-  storageBucket: "nihonautohub-7affa.firebasestorage.app",
-  messagingSenderId: "1079516543191",
-  appId: "1:1079516543191:web:f2d10ea6b843a5d7629892",
-  measurementId: "G-LK5430Y56V"
-};
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+  <div class="login-card">
+    <h2>Welcome Back</h2>
+    <p>Sign in to your Nihon Auto Hub account</p>
+    <input type="email" id="email" placeholder="Email address" required>
+    <input type="password" id="password" placeholder="Password (min 6 characters)" required>
+    <button id="loginBtn">Login</button>
+    <button id="signupBtn">Create Account</button>
+    <p id="status"></p>
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://gstatic.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCu2CDQifH6l_D4jOZ3ya_1wAQ1uJCfBcZg",
+      authDomain: "nihonautohub-7affa.firebaseapp.com",
+      projectId: "nihonautohub-7affa",
+      storageBucket: "nihonautohub-7affa.firebasestorage.app",
+      messagingSenderId: "1079516543191",
+      appId: "1:1079516543191:web:f2d10ea6b843a5d7629892",
+      measurementId: "G-LK5430Y56V"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const status = document.getElementById("status");
+
+    document.getElementById("signupBtn").addEventListener("click", () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      createUserWithEmailAndPassword(auth, email, password)
+        .then(() => {
+          status.style.color = "#4ade80";
+          status.textContent = "Account created! Redirecting...";
+          setTimeout(() => window.location.href = "index.html", 1500);
+        })
+        .catch((error) => {
+          status.style.color = "#f87171";
+          status.textContent = error.message;
+        });
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      signInWithEmailAndPassword(auth, email, password)
+        .then(() => {
+          status.style.color = "#4ade80";
+          status.textContent = "Login successful! Redirecting...";
+          setTimeout(() => window.location.href = "index.html", 1500);
+        })
+        .catch((error) => {
+          status.style.color = "#f87171";
+          status.textContent = error.message;
+        });
+    });
+  </script>
+
+</body>
+</html>
