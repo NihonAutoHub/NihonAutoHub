@@ -17,6 +17,7 @@
       <a href="#products">Products</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <span id="userGreeting" style="color: #60a5fa; font-size: 14px; font-weight: 600;" hidden></span>
       <a href="login.html" id="authLink">Login</a>
     </nav>
     <a class="wa" id="headwa">WhatsApp Us</a>
@@ -148,9 +149,14 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const authLink = document.getElementById("authLink");
+    const userGreeting = document.getElementById("userGreeting");
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        const displayName = user.displayName || user.email.split("@")[0];
+        userGreeting.textContent = `Hi, ${displayName}`;
+        userGreeting.hidden = false;
+
         authLink.textContent = "Logout";
         authLink.href = "#";
         authLink.onclick = (e) => {
@@ -158,6 +164,7 @@
           signOut(auth).then(() => window.location.reload());
         };
       } else {
+        userGreeting.hidden = true;
         authLink.textContent = "Login";
         authLink.href = "login.html";
         authLink.onclick = null;
