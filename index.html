@@ -1,193 +1,483 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nihon Auto Hub | Japanese Vehicle Parts</title>
-  <link rel="stylesheet" href="style.css">
   <style>
-    #signupLink {
-      background: #2563eb;
-      color: #ffffff !important;
-      padding: 8px 16px;
+    :root {
+      --primary: #d9232e;
+      --primary-dark: #b01b24;
+      --dark: #111827;
+      --gray: #4b5563;
+      --light-bg: #f9fafb;
+      --border: #e5e7eb;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      color: var(--dark);
+      background-color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--dark);
+      color: var(--white);
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 0.5rem 1rem;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      line-height: 1.1;
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .logo small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--gray);
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
       border-radius: 6px;
       font-weight: 600;
-      transition: background 0.2s ease;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, color 0.2s;
     }
-    #signupLink:hover {
-      background: #1d4ed8;
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--light-bg);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--light-bg);
+      padding: 4.5rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--gray);
+      font-size: 1.15rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .highlight-item strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .highlight-item span {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+    }
+
+    /* Categories Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      background: var(--white);
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .card h3 {
+      margin-bottom: 0.25rem;
+    }
+
+    .card p {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* Filters & Products */
+    .filters {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    select {
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: var(--white);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--light-bg);
+      border-radius: 8px;
+      color: var(--gray);
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: var(--dark);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .cta-banner p {
+      color: #d1d5db;
+      max-width: 550px;
+      margin-top: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--light-bg);
+      border-top: 1px solid var(--border);
+      padding: 3.5rem 1.5rem 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-grid h4 {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-grid ul {
+      list-style: none;
+    }
+
+    .footer-grid li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-grid a {
+      text-decoration: none;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--gray);
+      font-size: 0.85rem;
+    }
+
+    /* Modals (Login & Sign Up) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 10px;
+      max-width: 420px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gray);
+    }
+
+    .modal h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    .modal p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .modal .btn {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    .modal-switch {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    .modal-switch a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="top">Japanese imported vehicle parts · Sri Lanka</div>
-  <header>
-    <a class="logo" href="#">NIHON <b>AUTO HUB</b><small>JAPANESE VEHICLE PARTS</small></a>
-    <button id="menu">☰</button>
-    <nav id="nav">
-      <a href="#home">Home</a>
-      <a href="#categories">Categories</a>
-      <a href="#products">Products</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <span id="userGreeting" style="color: #60a5fa; font-size: 14px; font-weight: 600;" hidden></span>
-      <a href="login.html" id="authLink">Login</a>
-      <a href="signup.html" id="signupLink">Sign Up</a>
-    </nav>
-    <a class="wa" id="headwa" href="https://wa.me" target="_blank">WhatsApp Us</a>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div>
-        <label>JAPAN IMPORTED PARTS</label>
-        <h1>Find the right part.<br><em>Keep moving.</em></h1>
-        <p>Japanese imported spare parts for cars, vans, trucks and construction machinery.</p>
-        <a class="btn" href="#products">Shop Parts →</a> <a class="btn pale" href="#contact">Request a Part</a>
-      </div>
-      <div class="heroimg"></div>
-    </section>
-
-    <section class="trust">
-      <div><b>Japanese Imports</b><small>Parts sourced from Japan</small></div>
-      <div><b>Wide Selection</b><small>Multiple makes and models</small></div>
-      <div><b>Easy Ordering</b><small>WhatsApp assistance</small></div>
-    </section>
-
-    <section class="section" id="categories">
-      <label>BROWSE OUR STORE</label>
-      <h2>Shop by category</h2>
-      <div class="cats">
-        <button data-cat="Car Parts">🚗<b>Car Parts</b><small>Engines, body parts and more</small></button>
-        <button data-cat="Van Parts">🚐<b>Van Parts</b><small>Parts for Japanese vans</small></button>
-        <button data-cat="Excavator Parts">🚜<b>Excavator Parts</b><small>Kubota, Komatsu and more</small></button>
-        <button data-cat="Electrical Parts">⚙️<b>Electrical Parts</b><small>Starters, alternators and more</small></button>
-      </div>
-    </section>
-
-    <section class="section products" id="products">
-      <label>OUR INVENTORY</label>
-      <h2>Featured products</h2>
-      <div class="filters">
-        <input id="search" placeholder="Search part, make or model...">
-        <select id="cat">
-          <option value="all">All categories</option>
-          <option>Car Parts</option>
-          <option>Van Parts</option>
-          <option>Excavator Parts</option>
-          <option>Electrical Parts</option>
-        </select>
-        <select id="make">
-          <option value="all">All makes</option>
-          <option>Toyota</option>
-          <option>Nissan</option>
-          <option>Honda</option>
-          <option>Suzuki</option>
-          <option>Kubota</option>
-          <option>Komatsu</option>
-        </select>
-      </div>
-      <div class="grid" id="grid"></div>
-      <p id="empty" hidden>No matching parts. Contact us to request a part.</p>
-    </section>
-
-    <section class="request">
-      <div>
-        <label>CAN'T FIND WHAT YOU NEED?</label>
-        <h2>Looking for a specific Japanese part?</h2>
-        <p>Send your vehicle make, model, year and required part. We'll help check availability.</p>
-      </div>
-      <a class="btn white" id="requestwa" href="https://wa.me" target="_blank">Request a Part on WhatsApp →</a>
-    </section>
-
-    <section class="section about" id="about">
-      <div>
-        <label>ABOUT NIHON AUTO HUB</label>
-        <h2>Your connection to Japanese vehicle parts</h2>
-      </div>
-      <p>We help customers in Sri Lanka find Japanese imported vehicle and machinery parts. Browse our inventory or contact us with your vehicle details. Availability, condition and compatibility are confirmed before ordering.</p>
-    </section>
-  </main>
-
-  <footer id="contact">
-    <div>
-      <a class="logo footlogo">NIHON <b>AUTO HUB</b><small>JAPANESE VEHICLE PARTS</small></a>
-      <p>Japanese imported vehicle parts for Sri Lanka.</p>
-    </div>
-    <div>
-      <b>Explore</b>
-      <a href="#categories">Categories</a>
-      <a href="#products">All Products</a>
-      <a href="#about">About Us</a>
-    </div>
-    <div>
-      <b>Contact</b>
-      <a id="footwa" href="https://wa.me" target="_blank">WhatsApp: +94 76 280 6638</a>
-      <span>Sri Lanka · <a href="mailto:nihonautohub18@gmail.com">nihonautohub18@gmail.com</a></span>
-    </div>
-    <small class="copy">©️ <span id="year"></span> Nihon Auto Hub. All rights reserved.</small>
-  </footer>
-
-  <div class="modal" id="modal">
-    <div class="shade" data-close></div>
-    <article>
-      <button class="x" data-close>×</button>
-      <img id="mi">
-      <div>
-        <label id="mc"></label>
-        <h2 id="mt"></h2>
-        <p id="md"></p>
-        <p id="ms"></p>
-        <h3 id="mp"></h3>
-        <a class="btn" id="order" href="https://wa.me" target="_blank">Ask about this part on WhatsApp →</a>
-      </div>
-    </article>
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    Japanese imported vehicle parts · Sri Lanka
   </div>
 
-  <script src="script.js"></script>
+  <!-- Header & Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        NIHON <span>AUTO HUB</span>
+        <small>JAPANESE VEHICLE PARTS</small>
+      </a>
 
-  <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getAuth, onAuthStateChanged, signOut } from "https://gstatic.com";
+      <nav>
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyCu2CDQifH6l_D4jOZ3ya_1wAQ1uJCfBcZg",
-      authDomain: "://firebaseapp.com",
-      projectId: "nihonautohub-7affa",
-      storageBucket: "nihonautohub-7affa.firebasestorage.app",
-      messagingSenderId: "1079516543191",
-      appId: "1:1079516543191:web:f2d10ea6b843a5d7629892",
-      measurementId: "G-LK5430Y56V"
-    };
+      <div class="auth-buttons">
+        <button class="btn btn-outline" onclick="openModal('loginModal')">Log In</button>
+        <button class="btn btn-primary" onclick="openModal('signupModal')">Sign Up</button>
+      </div>
+    </div>
+  </header>
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const authLink = document.getElementById("authLink");
-    const signupLink = document.getElementById("signupLink");
-    const userGreeting = document.getElementById("userGreeting");
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">JAPAN IMPORTED PARTS</span>
+      <h1>Find the right part. <em>Keep moving.</em></h1>
+      <p>Japanese imported spare parts for cars, vans, trucks and construction machinery.</p>
 
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        const displayName = user.displayName || user.email.split("@")[0];
-        userGreeting.textContent = `Hi, ${displayName}`;
-        userGreeting.hidden = false;
-        signupLink.style.display = "none";
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-primary">Shop Parts →</a>
+        <a href="#request" class="btn btn-outline">Request a Part</a>
+      </div>
 
-        authLink.textContent = "Logout";
-        authLink.href = "#";
-        authLink.onclick = (e) => {
-          e.preventDefault();
-          signOut(auth).then(() => window.location.reload());
-        };
-      } else {
-        userGreeting.hidden = true;
-        signupLink.style.display = "inline-block";
+      <div class="highlights">
+        <div class="highlight-item">
+          <strong>Japanese Imports</strong>
+          <span>Parts sourced directly from Japan</span>
+        </div>
+        <div class="highlight-item">
+          <strong>Wide Selection</strong>
+          <span>Multiple makes and models</span>
+        </div>
+        <div class="highlight-item">
+          <strong>Easy Ordering</strong>
+          <span>Direct online inquiry &amp; support</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        authLink.textContent = "Login";
-        authLink.href = "login.html";
-        authLink.onclick = null;
-      }
-    });
-  </script>
-</body>
-</html>
+  <!-- Categories Section -->
+  <section id="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">BROWSE OUR STORE</span>
+        <h2>Shop by category</h2>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="icon">🚗</span>
+          <h3>Car Parts</h3>
+          <p>Engines, body parts and more</p>
+        </div>
+        <div class="card">
+          <span class="icon">🚐</span>
+          <h3>Van Parts</h3>
+          <p>Parts for Japanese vans</p>
+        </div>
