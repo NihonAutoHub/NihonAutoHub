@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a Part | Japan Auto Parts</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fa;
+    color: #26364a;
+}
+
+header {
+    background: #102b50;
+    padding: 20px 7%;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #80bafa;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #80bafa;
+}
+
+.hero {
+    background: linear-gradient(90deg, #102b50, #244d78);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #dce8f5;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.form-box {
+    background: white;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px #0000000c;
+}
+
+.form-box h2 {
+    color: #102b50;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #788598;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.form-section {
+    margin-bottom: 28px;
+}
+
+.form-section h3 {
+    color: #102b50;
+    font-size: 17px;
+    border-bottom: 1px solid #e4eaf1;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #34465e;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d7dfe9;
+    border-radius: 5px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #244d78;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+input[type="file"] {
+    background: #f7f9fc;
+}
+
+.note {
+    font-size: 12px;
+    color: #8490a0;
+    margin-top: 5px;
+}
+
+.submit-btn {
+    width: 100%;
+    background: #102b50;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #244d78;
+}
+
+footer {
+    background: #091c34;
+    color: #c5d1df;
+    padding: 25px;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .form-box {
+        padding: 22px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JAPAN <span>AUTO PARTS</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#products">Products</a>
+        <a href="request-part.html">Request a Part</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>Request a Vehicle Part</h1>
+    <p>Can't find the part you need? Send us your requirements.</p>
+</div>
+
+<div class="container">
+
+<div class="form-box">
+
+<h2>Part Request Form</h2>
+
+<p class="description">
+Please provide your vehicle details and the part you are looking for.
+Our team will contact you regarding availability and pricing.
+</p>
+
+<form id="requestForm">
+
+<!-- CUSTOMER DETAILS -->
+
+<div class="form-section">
+
+<h3>01. Customer Information</h3>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Full Name *</label>
+<input type="text" name="customerName" required>
+</div>
+
+<div class="field">
+<label>Phone / WhatsApp Number *</label>
+<input type="tel" name="phone" required>
+</div>
+
+<div class="field full">
+<label>Email Address</label>
+<input type="email" name="email">
+</div>
+
+</div>
+</div>
+
+<!-- VEHICLE DETAILS -->
+
+<div class="form-section">
+
+<h3>02. Vehicle Information</h3>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Vehicle Make *</label>
+<select name="make" required>
+<option value="">Select Make</option>
+<option>Toyota</option>
+<option>Nissan</option>
+<option>Suzuki</option>
+<option>Honda</option>
+<option>Mitsubishi</option>
+<option>Mazda</option>
+<option>Isuzu</option>
+<option>Daihatsu</option>
+<option>Subaru</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label>Vehicle Model *</label>
+<input type="text" name="model"
+placeholder="e.g. Toyota Aqua" required>
+</div>
+
+<div class="field">
+<label>Manufacturing Year</label>
+<input type="number" name="year"
+placeholder="e.g. 2018" min="1950" max="2026">
+</div>
+
+<div class="field">
+<label>Engine Capacity</label>
+<input type="text" name="engine"
+placeholder="e.g. 1500cc">
+</div>
+
+<div class="field full">
+<label>Chassis Number</label>
+<input type="text" name="chassis"
+placeholder="Enter chassis number if available">
+</div>
+
+</div>
+</div>
+
+<!-- PART DETAILS -->
+
+<div class="form-section">
+
+<h3>03. Required Part Information</h3>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Part Name *</label>
+<input type="text" name="partName"
+placeholder="e.g. Engine, Gearbox, Headlight" required>
+</div>
+
+<div class="field">
+<label>Part Category *</label>
+<select name="category" required>
+<option value="">Select Category</option>
+<option>Engine Parts</option>
+<option>Body Parts</option>
+<option>Transmission</option>
+<option>Suspension</option>
+<option>Electrical Parts</option>
+<option>Interior Parts</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label>Part Condition Preference</label>
+<select name="condition">
+<option value="">No Preference</option>
+<option>Brand New</option>
+<option>Used / Japanese Used</option>
+</select>
+</div>
+
+<div class="field">
+<label>Required Quantity</label>
+<input type="number" name="quantity" min="1" value="1">
+</div>
+
+<div class="field full">
+<label>Additional Information</label>
+<textarea name="details"
+placeholder="Describe the part you need, part number, specifications or other details..."></textarea>
+</div>
+
+<div class="field full">
+<label>Upload Vehicle / Part Photo</label>
+<input type="file" name="photo"
+accept="image/*">
+<p class="note">Optional. You can upload a photo of your vehicle or required part.</p>
+</div>
+
+</div>
+</div>
+
+<button type="submit" class="submit-btn">
+Submit Part Request
+</button>
+
+</form>
+
+</div>
+</div>
+
+<footer>
+<p>© 2026 Japan Auto Parts. All Rights Reserved.</p>
+<p>Japanese Imported Vehicle Parts | Sri Lanka</p>
+</footer>
+
+<script>
+document.getElementById("requestForm").addEventListener("submit",
+function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    let message = "NEW VEHICLE PART REQUEST\n\n";
+
+    for (const [key, value] of formData.entries()) {
+        if (value instanceof File) {
+            if (value.name) {
+                message += "Photo: " + value.name + "\n";
+            }
+        } else if (value.trim()) {
+            message += key + ": " + value + "\n";
+        }
+    }
+
+    const whatsappNumber = "947XXXXXXXX";
+
+    const whatsappURL =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+});
+</script>
+
+</body>
+</html>
